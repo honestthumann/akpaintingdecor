@@ -484,6 +484,118 @@ h3 {
     linear-gradient(135deg, #6a9659, #e2ecdd);
 }
 
+.section-gallery {
+  background: var(--white);
+}
+
+.gallery-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.75fr);
+  gap: 34px;
+  max-width: none;
+  align-items: end;
+}
+
+.gallery-heading p {
+  margin-top: 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 12px 28px rgba(23, 32, 31, 0.06);
+}
+
+.gallery-card img,
+.gallery-fallback {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-card img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  object-fit: cover;
+  background: transparent;
+}
+
+.gallery-card img[src=""],
+.gallery-card img:not([src]) {
+  display: none;
+}
+
+.gallery-card img[src=""] + .gallery-fallback,
+.gallery-card img:not([src]) + .gallery-fallback {
+  display: flex;
+}
+
+.gallery-card img {
+  color: transparent;
+}
+
+.gallery-card img:not([src]),
+.gallery-card img[src=""],
+.gallery-card img[style*="display: none"] {
+  display: none;
+}
+
+.gallery-card img[style*="display: none"] + .gallery-fallback {
+  display: flex;
+}
+
+.gallery-fallback {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.75), transparent 12%),
+    linear-gradient(135deg, rgba(22, 138, 134, 0.9), rgba(223, 91, 79, 0.8) 48%, rgba(231, 184, 76, 0.82));
+  color: var(--white);
+}
+
+.gallery-card:nth-child(2n) .gallery-fallback {
+  background:
+    radial-gradient(circle at 20% 24%, rgba(255, 255, 255, 0.75), transparent 10%),
+    linear-gradient(135deg, rgba(106, 150, 89, 0.92), rgba(22, 138, 134, 0.82) 52%, rgba(251, 250, 246, 0.75));
+}
+
+.gallery-fallback span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  font-weight: 900;
+}
+
+.gallery-fallback strong {
+  max-width: 180px;
+  font-size: 1.45rem;
+  line-height: 1.05;
+}
+
+.gallery-card h3 {
+  margin: 18px 18px 0;
+}
+
+.gallery-card p {
+  margin: 10px 18px 20px;
+  color: var(--ink-soft);
+}
+
 .section-supplies {
   background: #eef4ef;
 }
@@ -566,6 +678,7 @@ h3 {
 
 @media (max-width: 980px) {
   .service-grid,
+  .gallery-grid,
   .finish-layout,
   .supplies-layout,
   .contact-layout {
@@ -681,6 +794,8 @@ h3 {
   }
 
   .service-grid,
+  .gallery-heading,
+  .gallery-grid,
   .finish-layout,
   .supplies-layout,
   .contact-layout,

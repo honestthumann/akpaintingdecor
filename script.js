@@ -3,6 +3,7 @@ const navToggle = document.querySelector("[data-nav-toggle]");
 const nav = document.querySelector("[data-nav]");
 const year = document.querySelector("[data-year]");
 const copyButton = document.querySelector("[data-copy]");
+const galleryImages = document.querySelectorAll(".gallery-card img");
 
 const setHeaderState = () => {
   header?.classList.toggle("is-scrolled", window.scrollY > 16);
@@ -48,4 +49,10 @@ copyButton?.addEventListener("click", async () => {
   } catch {
     copyButton.textContent = value;
   }
+});
+
+galleryImages.forEach((image) => {
+  image.addEventListener("error", () => {
+    image.style.display = "none";
+  });
 });
